@@ -17,8 +17,17 @@ body{padding-bottom:calc(var(--nav-h) + 40px + env(safe-area-inset-bottom))}
 #top .wrap{display:flex;justify-content:space-between;align-items:center}
 #top .brand{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:8px;padding:5px 10px 5px 8px}#top .brand img{display:block;height:auto}
 #top p{font-size:12px;opacity:.75;text-align:right}#top p b{display:block;font:800 22px Archivo;color:#7FE0C6;opacity:1}
-#scr{padding-top:14px}#scr.in{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
-@media (prefers-reduced-motion:reduce){#scr.in{animation:none}}
+#scr{padding-top:14px;transform-origin:50% 0}
+/* タブ切替=案1 バネ 0.38s（tab-anim/1 と同一。動くのはタブが変わった時だけ＝.goはtab-anim.jsが付ける。商品選択などの再描画(.in)は動かさない） */
+#scr.go{animation:spring .38s cubic-bezier(.34,1.7,.5,1)}
+@keyframes spring{from{opacity:0;transform:translateX(calc(var(--d)*56px))}}
+body.sw #nav button[aria-current]{animation:pill .42s cubic-bezier(.34,1.8,.5,1)}
+@keyframes pill{from{transform:scaleX(.6)}}
+body.sw #nav button[aria-current] i{animation:hop .42s cubic-bezier(.34,1.8,.5,1)}
+@keyframes hop{40%{transform:translateY(-7px)}}
+body[data-tab=add].sw #nav .t-add i{animation:addspin .42s cubic-bezier(.34,1.8,.5,1)}
+@keyframes addspin{from{transform:rotate(-180deg) scale(.5)}}
+@media (prefers-reduced-motion:reduce){#scr.go,#scr.go *,body.sw #nav *{animation:none!important}}
 .one{max-width:520px;margin:0 auto}
 .cap{font-size:13px;font-weight:700;margin-bottom:6px}.cap .n{font-weight:800}
 .sample{margin-bottom:10px}

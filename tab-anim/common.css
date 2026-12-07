@@ -2,3 +2,6 @@
 #scr.in{animation:none}
 #scr{transform-origin:50% 0}
 @media (prefers-reduced-motion:reduce){#scr.go,#scr.go *,body.sw #nav *{animation:none!important}}
+
+/* 本番app.cssに案1(バネ)が入ったので、ボード上は各案の動きだけが出るよう本番側を打ち消す（各案の<style>が後に来て上書き） */
+#scr.go,body.sw #nav button[aria-current],body.sw #nav button[aria-current] i,body[data-tab=add].sw #nav .t-add i{animation:none}
