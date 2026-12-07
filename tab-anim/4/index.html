@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>案4 波｜うりどき タブ切替</title><meta name="theme-color" content="#0E7C66">
+<link rel="icon" type="image/png" href="../../app/img/logo/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<base href="../../app/"><link rel="stylesheet" href="app.css?v=20261207p"><link rel="stylesheet" href="../tab-anim/common.css">
+<style>
+/* 押したボタンの位置から、新しい画面が波紋のように広がってせり上がる */
+#scr.go{animation:wave .42s cubic-bezier(.25,.8,.3,1)}
+@keyframes wave{from{clip-path:circle(0 at var(--x,50%) calc(100vh - 150px));transform:translateY(24px)}to{clip-path:circle(160vh at var(--x,50%) calc(100vh - 150px))}}
+#top{transition:background .42s}
+body.sw #nav button[aria-current]{animation:swell .42s cubic-bezier(.25,.8,.3,1)}
+@keyframes swell{from{box-shadow:0 0 0 0 var(--c)}to{box-shadow:0 0 0 14px transparent}}
+body[data-tab=add].sw #nav .t-add i{animation:addrise .42s cubic-bezier(.25,.8,.3,1)}
+@keyframes addrise{from{transform:translateY(14px);opacity:0}}
+</style></head><body><script src="../tab-anim/fixurl.js"></script><script src="app.js?v=20261207p"></script><script src="../tab-anim/anim.js"></script></body></html>

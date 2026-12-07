@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>案2 めくれ｜うりどき タブ切替</title><meta name="theme-color" content="#0E7C66">
+<link rel="icon" type="image/png" href="../../app/img/logo/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<base href="../../app/"><link rel="stylesheet" href="app.css?v=20261207p"><link rel="stylesheet" href="../tab-anim/common.css">
+<style>
+/* 本のページのように、進む向きへめくれる */
+#scr{transform-origin:calc(50% - var(--d,1)*50%) 50%}
+#scr.go{animation:flip .34s cubic-bezier(.2,.8,.3,1);backface-visibility:hidden}
+@keyframes flip{from{opacity:.2;transform:perspective(1200px) rotateY(calc(var(--d)*-70deg))}}
+body.sw #nav button[aria-current] i{animation:turn .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes turn{from{transform:rotateY(-180deg)}}
+body[data-tab=add].sw #nav .t-add i{animation:addturn .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes addturn{from{transform:rotate(-90deg)}}
+</style></head><body><script src="../tab-anim/fixurl.js"></script><script src="app.js?v=20261207p"></script><script src="../tab-anim/anim.js"></script></body></html>

@@ -1,0 +1,4 @@
+/* 本番の初期アニメ(.in)を止め、タブ切替時の .go だけ動かす */
+#scr.in{animation:none}
+#scr{transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){#scr.go,#scr.go *,body.sw #nav *{animation:none!important}}
