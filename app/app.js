@@ -136,7 +136,7 @@ set(){const c=C(),i=(n,v,l)=>`<label class="f"><span>${l}</span><input name="${n
 <div class="hr"></div><p class="note">データはこの端末のブラウザに保存しています。別の端末とは同期しません。</p>
 <button type="button" class="btn del" data-reset>最初の状態（在庫1号だけ）に戻す</button></form></div>`}};
 function render(){const s=sums(),T=TABS.find(t=>t[0]===S.tab);document.body.dataset.tab=S.tab;
- $('#top').innerHTML=`<div class="wrap"><div><span class="brand">うりどき</span><h1>${T[1]}</h1></div><p>見込み利益<b>${yen(s.exp)}</b></p></div>`;
+ $('#top').innerHTML=`<div class="wrap"><div><span class="brand"><img src="img/logo/u4-h96.png" alt="" width="23" height="20"><img src="img/logo/w4-h72.png" alt="ウリドキ" width="62" height="17"></span><h1>${T[1]}</h1></div><p>見込み利益<b>${yen(s.exp)}</b></p></div>`;
  const sc=$('#scr');sc.innerHTML=`<div class="wrap">${V[S.tab]()}</div>`;sc.classList.remove('in');void sc.offsetWidth;sc.classList.add('in');
  $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="t-${k}"${S.tab===k?' aria-current="page"':''} aria-label="${l}"><i>${ico(k)}</i><span>${l}</span></button>`).join('');
  S.flash=''}
