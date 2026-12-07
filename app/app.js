@@ -54,8 +54,9 @@ sell:'<path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4
 set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const TABS=[['research','調査'],['stock','在庫'],['add','追加'],['sell','販売'],['set','設定']];
-const S={tab:(location.hash.slice(1)||'stock'),open:ITEMS()[0]?.id,seg:'出品中',flash:'',photo:null};
-if(!TABS.some(t=>t[0]===S.tab))S.tab='stock';
+const S={tab:(location.hash.slice(1)||'home'),open:ITEMS()[0]?.id,seg:'出品中',flash:'',photo:null};
+const isTab=k=>k==='home'||TABS.some(t=>t[0]===k);
+if(!isTab(S.tab))S.tab='home';
 const $=s=>document.querySelector(s);
 const byId=id=>ITEMS().find(i=>i.id===id);
 function sums(){const o={n:0,cost:0,exp:0,real:0,listed:0,pend:0,mon:{}};
@@ -91,6 +92,7 @@ function act(it){
 <label class="f"><span>売値（円）</span><input name="price" inputmode="numeric" value="${c?c[b].gross:''}"></label><label class="f"><span>送料（実費）</span><input name="ship" inputmode="numeric" value="${C().ship[b]}"></label></div>
 <p class="err" id="err"></p><button class="btn">売れた → 売却済へ</button><button type="button" class="btn ghost" data-mv="在庫">取り下げて在庫に戻す</button></form>`}
 const V={
+home:()=>`<div class="home">${window.UHOME(DB)}</div>`,
 research(){const L=ITEMS().filter(i=>i.status!=='売却済'),it=L.find(i=>i.id===S.open)||L[0];
  if(!it)return `<div class="one"><div class="rc"><h2>相場調査</h2><p class="note">調べる商品がありません。追加から在庫に入れてください。</p><button class="btn" data-go="add">追加へ</button></div></div>`;
  S.open=it.id;const e=it.ebay||{},m=it.merc||{},qE=encodeURIComponent([it.en||it.name,it.code&&it.code!=='型番なし'?it.code:''].join(' ').trim()),qM=encodeURIComponent(it.name);
@@ -136,7 +138,7 @@ set(){const c=C(),i=(n,v,l)=>`<label class="f"><span>${l}</span><input name="${n
 <div class="hr"></div><p class="note">データはこの端末のブラウザに保存しています。別の端末とは同期しません。</p>
 <button type="button" class="btn del" data-reset>最初の状態（在庫1号だけ）に戻す</button></form></div>`}};
 function render(){const s=sums();document.body.dataset.tab=S.tab;
- $('#top').innerHTML=`<div class="wrap"><h1 class="brand"><img src="img/logo/u4-h96.png" alt="" width="23" height="20"><img src="img/logo/w4-h72.png" alt="ウリドキ" width="62" height="17"></h1><p>見込み利益<b>${yen(s.exp)}</b></p></div>`;
+ $('#top').innerHTML=`<div class="wrap"><h1 class="brand"><img src="img/logo/u4-h96.png" alt="" width="23" height="20"><img src="img/logo/w4-h72.png" alt="ウリドキ" width="62" height="17"></h1><div class="hd-r"><p>見込み利益<b>${yen(s.exp)}</b></p><button class="rl" data-reload aria-label="再読み込み"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button></div></div>`;
  const sc=$('#scr');sc.innerHTML=`<div class="wrap">${V[S.tab]()}</div>`;sc.classList.remove('in');void sc.offsetWidth;sc.classList.add('in');
  $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="t-${k}"${S.tab===k?' aria-current="page"':''} aria-label="${l}"><i>${ico(k)}</i><span>${l}</span></button>`).join('');
  S.flash=''}
@@ -144,6 +146,8 @@ function go(k){S.tab=k;history.replaceState(null,'','#'+k);render();scrollTo(0,0
 function shrink(file){return new Promise((ok,ng)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok(c.toDataURL('image/jpeg',.72))};img.onerror=ng;img.src=URL.createObjectURL(file)})}
 document.body.insertAdjacentHTML('afterbegin','<header id="top"></header><main id="scr"></main><nav id="nav" aria-label="メインメニュー"></nav>');
 document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#top .brand')){go('home');return}
+ if(t.closest('[data-reload]')){location.reload();return}
  const tb=t.closest('#nav [data-tab]');if(tb){go(tb.dataset.tab);return}
  const g=t.closest('[data-go]');if(g){go(g.dataset.go);return}
  const o=t.closest('[data-open]');if(o){S.open=+o.dataset.open;render();if(innerWidth<900)$('#detail').scrollIntoView({behavior:'smooth'});return}
@@ -175,5 +179,5 @@ document.addEventListener('change',async e=>{
  if(e.target.name==='ph'&&e.target.files[0]){try{S.photo=await shrink(e.target.files[0]);$('#shotv').innerHTML=`<img src="${S.photo}" alt="選んだ写真">`}catch(x){$('#err').textContent='この写真は読み込めませんでした'}}
  if(e.target.matches('[data-pick]')){S.open=+e.target.value;render()}
  if(e.target.name==='ch'&&e.target.form?.matches('[data-sold]')){const it=byId(S.open),ch=e.target.value;e.target.form.ship.value=C().ship[ch];if(has(it))e.target.form.price.value=calc(it)[ch].gross}});
-addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)&&k!==S.tab){S.tab=k;render()}});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(isTab(k)&&k!==S.tab){S.tab=k;render()}});
 render()})();
