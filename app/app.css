@@ -13,10 +13,9 @@ pre{white-space:pre-wrap;font:inherit}
 /* 第2弾 全案共通: 案5レシートの画面。下メニューの見せ方だけ各案の<style>で決める */
 :root{--ink:#17181A;--sub:#6A6D72;--ac:#0E7C66;--bg:#EDEBE6;--nav-h:72px}
 body{padding-bottom:calc(var(--nav-h) + 40px + env(safe-area-inset-bottom))}
-#top{background:var(--ink);color:#fff;padding:14px 0 14px;transition:background .25s}
-#top .wrap{display:flex;justify-content:space-between;align-items:end}
-#top .brand{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:8px;padding:5px 10px 5px 8px;margin-bottom:8px}#top .brand img{display:block;height:auto}
-#top h1{font-size:22px;font-weight:900;line-height:1.2}
+#top{background:var(--ink);color:#fff;padding:12px 0;transition:background .25s}
+#top .wrap{display:flex;justify-content:space-between;align-items:center}
+#top .brand{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:8px;padding:5px 10px 5px 8px}#top .brand img{display:block;height:auto}
 #top p{font-size:12px;opacity:.75;text-align:right}#top p b{display:block;font:800 22px Archivo;color:#7FE0C6;opacity:1}
 #scr{padding-top:14px}#scr.in{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){#scr.in{animation:none}}
