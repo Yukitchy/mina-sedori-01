@@ -3,12 +3,18 @@
 const KEY='uridoki-v1';
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 // 在庫1号（2026-12-07 Muse調べの実データ）
+// 同梱写真はパスのまま持つ（データURL化すると localStorage を圧迫する）
+const GREEN=[1,2,3,4,5,6].map(n=>`img/green-${n}.jpg`),ACC1=['箱','取説','タウンマップ','内トレイ','スーパーゲームボーイ案内'];
 const SEED={cfg:{rate:150,fee:{ebay:13,merc:10},ship:{ebay:2500,merc:520}},items:[
-{id:1,name:'ポケットモンスター 緑',en:'Pokemon Green Game Boy',hw:'ゲームボーイ',code:'DMG-APBJ-JPN',cond:'状態良好・動作未確認',acc:['箱','取説','タウンマップ'],cost:9900,shop:'トレファク',date:'2026-12-07',status:'在庫',col:'#3E8E5A',
+{id:1,name:'ポケットモンスター 緑',en:'Pokemon Green Game Boy',hw:'ゲームボーイ',code:'DMG-APBJ-JPN',cond:'状態良好・動作未確認',acc:ACC1,photos:GREEN,cost:9900,shop:'トレファク',date:'2026-12-07',status:'在庫',col:'#3E8E5A',
  ebay:{med:120,lo:100,hi:169},merc:{med:14000,lo:13000,hi:15000},mdate:'2026-12-07',days:{ebay:'未計測',merc:'未計測'},
- memo:'初期ロット（刻印00・バーコード大）は別格で高値。出品前に刻印を確認'}]};
+ memo:'初期ロット（刻印00・バーコード大）は別格で高値。刻印は写真で判読できず、通常ロット前提'}]};
 let DB;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!DB||!Array.isArray(DB.items))DB=JSON.parse(JSON.stringify(SEED));
+// 一度きりの補完: 既存DBの在庫1号に同梱写真と写真で確かめた付属品・メモを届ける（photos があれば何もしない）
+{const g=DB.items.find(i=>i.id===1&&i.name==='ポケットモンスター 緑');if(g&&!g.photos){g.photos=GREEN;
+ if(g.acc.join()==='箱,取説,タウンマップ')g.acc=ACC1;if(g.memo==='初期ロット（刻印00・バーコード大）は別格で高値。出品前に刻印を確認')g.memo='初期ロット（刻印00・バーコード大）は別格で高値。刻印は写真で判読できず、通常ロット前提';
+ try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}}
 // 容量超過を握りつぶさない（食べメモの教訓）
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){alert('保存できませんでした。端末の保存容量がいっぱいです。古い商品の写真を消してから、もう一度試してください。');return false}}
 const ITEMS=()=>DB.items,C=()=>DB.cfg;
@@ -28,7 +34,8 @@ const soldProfit=it=>{const s=it.sold;return s.price-Math.round(s.price*C().fee[
 function head(it){if(it.sold)return{profit:soldProfit(it),label:LBL[it.sold.ch]+'・確定'};const c=calc(it);return c[c.best]}
 const best=it=>{const c=calc(it);return c[c.best]};
 const stale=it=>it.mdate&&(Date.parse(today())-Date.parse(it.mdate))/864e5>=7;
-const art=it=>it.photo?`<img src="${it.photo}" alt="${esc(it.name)}の写真">`:`<svg viewBox="0 0 100 100" role="img" aria-label="${esc(it.name)}（写真なし）"><rect x="22" y="12" width="56" height="76" rx="3" fill="${it.col||'#8A9099'}"/><rect x="30" y="22" width="40" height="30" fill="#fff" opacity=".85"/><rect x="30" y="58" width="40" height="3" fill="#000" opacity=".25"/><rect x="30" y="64" width="26" height="3" fill="#000" opacity=".25"/></svg>`;
+const pics=it=>it.photos?.length?it.photos:it.photo?[it.photo]:[];
+const art=it=>pics(it).length?`<img src="${pics(it)[0]}" alt="${esc(it.name)}の写真">`:`<svg viewBox="0 0 100 100" role="img" aria-label="${esc(it.name)}（写真なし）"><rect x="22" y="12" width="56" height="76" rx="3" fill="${it.col||'#8A9099'}"/><rect x="30" y="22" width="40" height="30" fill="#fff" opacity=".85"/><rect x="30" y="58" width="40" height="3" fill="#000" opacity=".25"/><rect x="30" y="64" width="26" height="3" fill="#000" opacity=".25"/></svg>`;
 // 出品下書き（売り先別）
 const ACC_EN={'箱':'Box','取説':'Manual','説明書':'Manual','タウンマップ':'Town Map','ソフトのみ':'Cartridge Only','本体のみ':'Console Only'};
 const fit=(words,max)=>words.reduce((t,w)=>w&&(t+' '+w).trim().length<=max&&!t.includes(w)?(t+' '+w).trim():t,'');
@@ -58,7 +65,7 @@ const row=it=>{const h=has(it)||it.sold?head(it):null;
  return `<button class="r" data-open="${it.id}" aria-current="${S.open===it.id}"><div class="ph">${art(it)}</div><div><b>${esc(it.name)}</b><p>${esc(it.shop)}・${it.date.slice(5).replace('-','/')}</p></div><div class="v${h?'':' pend'}">${h?yen(h.profit):'調査中'}<small>${h?h.label:'相場まだ'}</small></div></button>`};
 const flash=()=>S.flash?`<p class="flash">${esc(S.flash)}</p>`:'';
 function receipt(it){
- const top=`${it.photo?`<img class="pic" src="${it.photo}" alt="${esc(it.name)}の写真">`:''}<h2>${esc(it.name)}</h2><p class="sub">${[it.hw,it.code].filter(Boolean).map(esc).join('　')}<br>${esc(it.cond)}　${esc(it.acc.join('・'))}</p>
+ const ps=pics(it),top=`${ps.length?`<img class="pic" id="pic" src="${ps[0]}" alt="${esc(it.name)}の写真 1/${ps.length}">${ps.length>1?`<div class="thumbs">${ps.map((p,i)=>`<button data-pi="${i}" aria-label="写真${i+1}" aria-current="${!i}"><img src="${p}" alt=""></button>`).join('')}</div>`:''}`:''}<h2>${esc(it.name)}</h2><p class="sub">${[it.hw,it.code].filter(Boolean).map(esc).join('　')}<br>${esc(it.cond)}　${esc(it.acc.join('・'))}</p>
 <div class="ln"><span>仕入れ ${esc(it.shop)} ${it.date}</span><b>${yen(it.cost)}</b></div>`;
  if(it.sold){const s=it.sold,f=Math.round(s.price*C().fee[s.ch]/100);
   return `<div class="rc">${top}<div class="hr"></div><p class="sec">${LBL[s.ch].toUpperCase()}で売却　${s.date||''}</p>
@@ -145,6 +152,7 @@ document.addEventListener('click',e=>{const t=e.target;
   if(it.status==='在庫'){S.flash=`「${it.name}」を在庫に戻しました`;go('stock')}else{S.seg='出品中';S.flash=`「${it.name}」を出品中にしました`;go('sell')}return}
  if(t.closest('[data-del]')){const it=byId(S.open);if(confirm(`「${it.name}」を消します。元に戻せません。`)){DB.items=ITEMS().filter(i=>i!==it);save();S.open=ITEMS()[0]?.id;render()}return}
  if(t.closest('[data-reset]')){if(confirm('登録した商品と設定をすべて消して、在庫1号だけの状態に戻します。')){DB=JSON.parse(JSON.stringify(SEED));save();S.open=1;S.flash='最初の状態に戻しました';render()}return}
+ const pi=t.closest('[data-pi]');if(pi){const i=+pi.dataset.pi,ps=pics(byId(S.open)),m=$('#pic');m.src=ps[i];m.alt=m.alt.replace(/\d+\/\d+$/,`${i+1}/${ps.length}`);pi.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b===pi));return}
  const cp=t.closest('[data-copy]');if(cp){const [ch,k]=cp.dataset.copy.split('.'),v=drafts(byId(S.open))[ch][k];navigator.clipboard?.writeText(v);const x=cp.textContent;cp.textContent='コピーしました';setTimeout(()=>cp.textContent=x,1200)}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,err=m=>{$('#err').textContent=m};
  if(f.matches('[data-add]')){const n=f.name.value.trim(),cost=num(f.cost.value);
