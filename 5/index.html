@@ -1,0 +1,34 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../shared/base.css"><script src="../shared/data.js"></script>
+<title>うりどき 案5 レシート</title><style>
+:root{--ink:#17181A;--sub:#6A6D72;--ac:#0E7C66;--bg:#EDEBE6}
+body{padding-bottom:96px}
+header{background:var(--ink);color:#fff;padding:18px 0 16px}header .wrap{display:flex;justify-content:space-between;align-items:end}header h1{font-size:20px;font-weight:900}header p{font-size:12px;opacity:.7;text-align:right}header p b{display:block;font:800 22px Archivo;color:#7FE0C6;opacity:1}
+.seg{display:flex;gap:6px;margin:14px 0 10px}.seg span{font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;background:#fff}.seg span:first-child{background:var(--ink);color:#fff}
+.app{margin-top:4px}
+.r{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px;margin-bottom:8px}.r[aria-current=true]{outline:2px solid var(--ink)}
+.r .ph{height:52px;background:var(--bg);border-radius:8px;padding:4px}.r b{font-size:14px;display:block}.r p{font-size:12px;color:var(--sub)}.r .v{text-align:right;font:800 16px Archivo;color:var(--ac)}.r .v small{display:block;font:700 12px "Noto Sans JP";color:var(--sub)}
+.rc{background:#fff;padding:22px 20px 26px;font-family:Archivo,"Noto Sans JP",sans-serif;-webkit-mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 0/14px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 0/14px 100% repeat-x}
+.rc h2{font:900 18px "Noto Sans JP";text-align:center}.rc .sub{text-align:center;font-size:12px;color:var(--sub);margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}.ln b{font-variant-numeric:tabular-nums}
+.hr{border-top:1px dashed #999;margin:10px 0}.sec{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--sub);margin-top:12px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;font-size:14px;padding:4px 0}.tot b{font:800 24px Archivo}.tot.best b{color:var(--ac)}
+.dr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.dr button{border:1px solid var(--ink);background:#fff;padding:11px;font-weight:700;font-size:12px;border-radius:8px}
+.note{font-size:12px;margin-top:8px}
+.tab{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #DDD;display:flex;justify-content:space-around;align-items:center;height:68px;padding-bottom:env(safe-area-inset-bottom);font-size:12px;font-weight:700;color:var(--sub)}
+.cam{width:58px;height:58px;border-radius:50%;background:var(--ac);display:grid;place-items:center;margin-top:-26px;box-shadow:0 4px 12px #0003}.cam svg{width:26px;height:26px}
+</style></head><body><header><div class="wrap"><h1>うりどき</h1><p>見込み利益<b id="sum"></b></p></div></header>
+<div class="wrap"><div class="seg"><span>すべて</span><span>在庫</span><span>出品中</span><span>売却済</span></div>
+<p class="sample" style="margin:0 0 10px">1件目だけ実データ。2件目以降は画面確認用のサンプル値</p><div class="app"><section id="list"></section><section id="detail"></section></div></div>
+<nav class="tab"><span>在庫</span><button class="cam" aria-label="写真で登録" style="border:0"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><span>集計</span></nav>
+<script>
+sum.textContent=yen(totals().exp);
+boot(()=>ITEMS.map(it=>{const c=calc(it),b=head(it,c);return `<a class="r" href="?id=${it.id}" data-id="${it.id}"><div class="ph">${art(it)}</div><div><b>${it.name}</b><p>${it.status}・${it.shop}</p></div><div class="v">${yen(b.profit)}<small>${b.label}</small></div></a>`}).join(''),
+(it,c)=>`<div class="rc"><h2>${it.name}</h2><p class="sub">${it.code}　${it.cond}<br>${it.acc.join('・')}　${it.real?'実データ':'サンプル値'}</p>
+<div class="ln"><span>仕入れ ${it.shop} ${it.date}</span><b>${yen(it.cost)}</b></div><div class="ln"><span>PriceCharting</span><b>${it.pc?usd(it.pc.usd):'未取得'}</b></div>
+${['ebay','merc'].map(ch=>{const x=c[ch];return `<div class="hr"></div><p class="sec">${x.label.toUpperCase()}${c.best==ch?'　★おすすめ':''}</p>
+<div class="ln"><span>相場 ${ch=='ebay'?usd(it.ebay.med)+'（'+usd(it.ebay.lo)+'〜'+usd(it.ebay.hi)+'）':'（'+yen(it.merc.lo)+'〜'+yen(it.merc.hi)+'）'}</span><b>${yen(x.gross)}</b></div>
+<div class="ln"><span>手数料 ${ch=='ebay'?'13':'10'}%</span><b>${yen(-x.fee)}</b></div><div class="ln"><span>送料目安</span><b>${yen(-x.ship)}</b></div><div class="ln"><span>仕入れ</span><b>${yen(-it.cost)}</b></div>
+<div class="tot ${c.best==ch?'best':''}"><span>利益</span><b>${yen(x.profit)}</b></div><div class="ln"><span>売れるまで</span><span>${x.days}</span></div>`}).join('')}
+${it.note?`<div class="hr"></div><p class="note">${it.note}</p>`:''}
+<div class="dr"><button data-copy="${draftEN(it)}">eBay用をコピー</button><button data-copy="${draftJA(it)}">メルカリ用をコピー</button></div></div>`);
+</script></body></html>

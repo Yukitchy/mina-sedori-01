@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../shared/base.css"><script src="../shared/data.js"></script>
+<title>うりどき 案2 写真グリッド</title><style>
+:root{--ink:#16181d;--sub:#646B73;--ac:#E0483A;--tile:#F2F0EC}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 14px}header h1{font-size:22px;font-weight:900;letter-spacing:.04em}header p{font-size:12px;color:var(--sub);font-weight:700}header p b{font:800 20px Archivo;color:var(--ac);margin-left:4px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.c{display:block;min-width:0}.th{position:relative;aspect-ratio:1;background:var(--tile);border-radius:10px;padding:16%;outline:2px solid transparent;outline-offset:2px}.c[aria-current=true] .th{outline-color:var(--ink)}
+.pf{position:absolute;left:8px;bottom:8px;background:var(--ac);color:#fff;font:800 14px Archivo;padding:4px 8px;border-radius:4px}.pf small{font:700 12px "Noto Sans JP";margin-right:4px}
+.st{position:absolute;right:8px;top:8px;background:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}.st.s{background:var(--ink);color:#fff}
+.c h3{font-size:13px;font-weight:700;margin-top:8px;line-height:1.4}.c p{font-size:12px;color:var(--sub)}
+.hero{aspect-ratio:16/10;max-height:300px;background:var(--tile);border-radius:14px;padding:10% 25%}
+#detail h2{font-size:22px;font-weight:900;margin:14px 0 2px}.meta{font-size:13px;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tags span{font-size:12px;font-weight:700;background:var(--tile);padding:3px 10px;border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.two div{border:1px solid #E3E0DA;border-radius:12px;padding:14px}.two .b{border:2px solid var(--ac)}
+.two em{font-style:normal;font-size:12px;font-weight:700;color:var(--sub)}.two .b em{color:var(--ac)}.two b{display:block;font:800 30px/1.1 Archivo;margin:4px 0}.two p{font-size:12px;color:var(--sub)}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEE;font-size:13px}.row b{font-family:Archivo}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.cta button{border:0;border-radius:10px;padding:14px;font-weight:700;background:var(--ink);color:#fff}.cta button+button{background:var(--tile);color:var(--ink)}
+.note{font-size:12px;margin-top:12px;color:var(--sub)}
+@media(min-width:700px){#list{grid-template-columns:repeat(3,1fr)}}@media(min-width:900px){#list{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap"><header><h1>うりどき</h1><p id="sum"></p></header>
+<p class="sample" style="margin:0 0 10px">1件目だけ実データ。2件目以降は画面確認用のサンプル値</p><div class="app"><section id="list"></section><section id="detail"></section></div></div>
+<script>
+sum.innerHTML='見込み利益<b>'+yen(totals().exp)+'</b>';
+boot(()=>ITEMS.map(it=>{const c=calc(it),b=head(it,c);return `<a class="c" href="?id=${it.id}" data-id="${it.id}"><div class="th">${art(it)}<span class="st ${it.status=='売却済'?'s':''}">${it.status}</span><span class="pf"><small>${b.label}</small>${yen(b.profit)}</span></div><h3>${it.name}</h3><p>${it.hw}・仕入れ ${yen(it.cost)}</p></a>`}).join(''),
+(it,c)=>`<div class="hero">${art(it)}</div><h2>${it.name}</h2><p class="meta">${it.hw}　${it.code}　${it.real?'実データ':'サンプル値'}</p>
+<div class="tags"><span>${it.cond}</span>${it.acc.map(a=>`<span>${a}</span>`).join('')}</div>
+<div class="two">${['ebay','merc'].map(ch=>{const x=c[ch];return `<div class="${c.best==ch?'b':''}"><em>${x.label}${c.best==ch?'がおすすめ':''}</em><b>${yen(x.profit)}</b><p>相場 ${ch=='ebay'?usd(it.ebay.med):yen(it.merc.med)}<br>売れるまで ${x.days}</p></div>`}).join('')}</div>
+<div class="row"><span>仕入れ</span><span><b>${yen(it.cost)}</b>　${it.shop}・${it.date}</span></div>
+<div class="row"><span>eBay レンジ</span><b>${usd(it.ebay.lo)}〜${usd(it.ebay.hi)}</b></div>
+<div class="row"><span>メルカリ レンジ</span><b>${yen(it.merc.lo)}〜${yen(it.merc.hi)}</b></div>
+<div class="row"><span>PriceCharting</span><b>${it.pc?usd(it.pc.usd):'未取得'}</b></div>
+${it.note?`<p class="note">${it.note}</p>`:''}
+<div class="cta"><button data-copy="${draftEN(it)}">eBay用をコピー</button><button data-copy="${draftJA(it)}">メルカリ用をコピー</button></div>`);
+</script></body></html>

@@ -1,0 +1,45 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>うりどき（仮）見た目5案 | 見比べボード</title>
+<meta property="og:title" content="うりどき（仮）見た目5案"><meta property="og:description" content="店で仕入れた商品の相場と、eBay・メルカリそれぞれの見込み利益を並べるせどりアプリの見た目を5通り比べる。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yukitchy.github.io/mina-sedori-01/"><meta property="og:image" content="https://yukitchy.github.io/mina-sedori-01/shots/1-pc.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M5 3.5v9l7.5-4.5z' fill='%230097a0'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F3F1EC;color:#151413;font:15px/1.7 "Noto Sans JP",sans-serif}
+.w{max-width:1360px;margin:0 auto;padding:0 20px}
+header{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:end;padding:30px 0 22px;border-bottom:4px solid #151413}
+header img{width:150px;display:block}.tag{display:inline-block;background:#151413;color:#fff;font:700 12px/1 "Noto Sans JP";padding:6px 9px;letter-spacing:.06em}
+h1{font:900 clamp(26px,4.4vw,40px)/1.2 "Noto Sans JP";margin:10px 0 12px}
+.say{background:#fff;border:2px solid #151413;padding:14px 18px;max-width:860px;position:relative;margin:0}
+.say::before{content:"";position:absolute;left:-12px;bottom:22px;border:10px solid transparent;border-right-color:#151413;border-left:0}
+.brief{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #151413}.brief div{padding:14px 16px 14px 0}.brief b{display:block;font:700 12px "Noto Sans JP";color:#77716A;letter-spacing:.08em}
+article{display:grid;grid-template-columns:380px 1fr;gap:36px;padding:40px 0;border-bottom:1px solid #151413}
+.h{display:flex;gap:14px;align-items:flex-end;margin-bottom:12px}.h b{font:900 72px/.8 Archivo;font-stretch:62%;color:#00737a}
+h2{font:900 22px/1.3 "Noto Sans JP";margin:0}.tx>p{margin:0 0 14px;font-size:14px}
+dl{display:grid;grid-template-columns:56px 1fr;gap:6px 12px;margin:0 0 14px;font-size:14px;border-top:2px solid #151413;padding-top:12px}dt{font-weight:700;color:#00737a}dd{margin:0}
+.u{color:#6E695F}.op{display:block;text-align:center;background:#151413;color:#fff;text-decoration:none;font-weight:700;padding:14px}.op:hover{background:#00737a}
+.im{display:grid;grid-template-columns:200px 200px 1fr;gap:16px;align-items:end}
+.pc,.sp{display:block;border:2px solid #151413;overflow:hidden}.pc img,.sp img{width:100%;display:block}.sp{border-radius:18px}
+.notes{padding:24px 0 60px;font-size:14px}.notes h3{font:900 16px "Noto Sans JP";margin:0 0 8px}.notes ul{margin:0;padding-left:1.2em}
+@media(max-width:960px){article{grid-template-columns:1fr}header{display:block}header img{width:84px;float:left;margin:0 14px 6px 0}.say{clear:both;margin-top:14px}.say::before{display:none}.brief{grid-template-columns:1fr 1fr}.im{grid-template-columns:1fr 1fr}.im .pc{grid-column:1/-1}}
+</style></head><body><div class="w">
+<header><img src="mina.webp" alt="赤瀬ミナ"><div><span class="tag">デザインコンサル 赤瀬ミナ</span><h1>うりどき（仮）見た目 5案</h1>
+<p class="say">店で見つけた商品を写真で在庫に入れ、eBayとメルカリの相場から見込み利益を出すアプリです。在庫一覧と商品詳細を題材に、骨格の違う5案を作りました。1件目のポケモン緑だけが実データで、残りは画面確認用のサンプルです。一覧の行を押すと詳細が切り替わり、下書きのコピーも動きます。触ってから番号を教えてください。</p></div></header>
+<div class="brief"><div><b>題材</b>在庫一覧＋商品詳細（相場と想定利益）</div><div><b>計算</b>利益＝相場−手数料−送料−仕入れ値（手数料 eBay 13%／メルカリ 10%、1ドル＝150円の仮定）</div><div><b>主な画面</b>スマホ。PC幅は一覧と詳細の2列</div><div><b>仕様書</b><a href="https://github.com/Yukitchy/mina-sedori-01/blob/main/SPEC.md">SPEC.md を開く</a></div></div>
+<main><article><div class="tx"><div class="h"><b>1</b><h2>台帳</h2></div><p>罫線の表で在庫を並べる。上に在庫数・仕入れ総額・見込み利益・確定利益の4つ。詳細は「相場」と「売り先ごとの利益」の2つの表で、eBayとメルカリを同じ行で比べられる。</p>
+<dl><dt>強さ</dt><dd>数字の強さは中くらい。おすすめの売り先は薄い緑の列で示す</dd></dl><p class="u">向き: 仕入れが増えても一覧の長さが伸びにくい。数字を表で読みたい人向け</p>
+<a class="op" href="1/" target="_blank" rel="noopener">案1を触って試す →</a></div>
+<div class="im"><a class="sp" href="1/" target="_blank" rel="noopener"><img src="shots/1-sp.jpg" alt="案1 スマホ 在庫一覧" loading="lazy"></a><a class="sp" href="1/" target="_blank" rel="noopener"><img src="shots/1-detail.jpg" alt="案1 スマホ 商品詳細" loading="lazy"></a><a class="pc" href="1/" target="_blank" rel="noopener"><img src="shots/1-pc.jpg" alt="案1 PC表示" loading="lazy"></a></div></article><article><div class="tx"><div class="h"><b>2</b><h2>写真グリッド</h2></div><p>2列のグリッドで写真を主役にする。写真の左下に赤い札「eBay ¥3,260」。詳細は大きな写真の下に、eBayとメルカリの利益を2つの箱で並べる。</p>
+<dl><dt>強さ</dt><dd>いちばん強い。赤い札が遠くからでも目に入る</dd></dl><p class="u">向き: かいどき案3（本番）と同じ並べ方。2つを並べて使っても違和感が出ない</p>
+<a class="op" href="2/" target="_blank" rel="noopener">案2を触って試す →</a></div>
+<div class="im"><a class="sp" href="2/" target="_blank" rel="noopener"><img src="shots/2-sp.jpg" alt="案2 スマホ 在庫一覧" loading="lazy"></a><a class="sp" href="2/" target="_blank" rel="noopener"><img src="shots/2-detail.jpg" alt="案2 スマホ 商品詳細" loading="lazy"></a><a class="pc" href="2/" target="_blank" rel="noopener"><img src="shots/2-pc.jpg" alt="案2 PC表示" loading="lazy"></a></div></article><article><div class="tx"><div class="h"><b>3</b><h2>相場レンジ帯</h2></div><p>1商品ごとに横の帯を2本引く。青がeBay、赤がメルカリの相場の幅で、丸が中央値、黒い縦線が仕入れ値。帯が線より右にあるほど儲かる。</p>
+<dl><dt>強さ</dt><dd>形で読ませる。帯と線の距離で利益の厚みが分かる</dd></dl><p class="u">向き: 「いくらで売れそうか」の幅を見て、値付けを考えたい人向け</p>
+<a class="op" href="3/" target="_blank" rel="noopener">案3を触って試す →</a></div>
+<div class="im"><a class="sp" href="3/" target="_blank" rel="noopener"><img src="shots/3-sp.jpg" alt="案3 スマホ 在庫一覧" loading="lazy"></a><a class="sp" href="3/" target="_blank" rel="noopener"><img src="shots/3-detail.jpg" alt="案3 スマホ 商品詳細" loading="lazy"></a><a class="pc" href="3/" target="_blank" rel="noopener"><img src="shots/3-pc.jpg" alt="案3 PC表示" loading="lazy"></a></div></article><article><div class="tx"><div class="h"><b>4</b><h2>売り先2列</h2></div><p>一覧の右側にeBayとメルカリの利益を2列で並べ、多い方を塗る。詳細も左右2つに割り、それぞれの下に英語と日本語の出品下書きとコピーボタンを置く。</p>
+<dl><dt>強さ</dt><dd>どっちで売るかの判断がいちばん速い</dd></dl><p class="u">向き: 出品作業まで1画面で進めたい人向け</p>
+<a class="op" href="4/" target="_blank" rel="noopener">案4を触って試す →</a></div>
+<div class="im"><a class="sp" href="4/" target="_blank" rel="noopener"><img src="shots/4-sp.jpg" alt="案4 スマホ 在庫一覧" loading="lazy"></a><a class="sp" href="4/" target="_blank" rel="noopener"><img src="shots/4-detail.jpg" alt="案4 スマホ 商品詳細" loading="lazy"></a><a class="pc" href="4/" target="_blank" rel="noopener"><img src="shots/4-pc.jpg" alt="案4 PC表示" loading="lazy"></a></div></article><article><div class="tx"><div class="h"><b>5</b><h2>レシート</h2></div><p>見込み利益を黒い帯のヘッダーに大きく出す。詳細はレシートの形で「相場−手数料−送料−仕入れ＝利益」を縦に計算して見せる。下中央に撮影ボタン。</p>
+<dl><dt>強さ</dt><dd>計算の中身がいちばん分かる。撮って登録する流れが前に出る</dd></dl><p class="u">向き: 店頭で撮ってすぐ登録する使い方に寄せた案</p>
+<a class="op" href="5/" target="_blank" rel="noopener">案5を触って試す →</a></div>
+<div class="im"><a class="sp" href="5/" target="_blank" rel="noopener"><img src="shots/5-sp.jpg" alt="案5 スマホ 在庫一覧" loading="lazy"></a><a class="sp" href="5/" target="_blank" rel="noopener"><img src="shots/5-detail.jpg" alt="案5 スマホ 商品詳細" loading="lazy"></a><a class="pc" href="5/" target="_blank" rel="noopener"><img src="shots/5-pc.jpg" alt="案5 PC表示" loading="lazy"></a></div></article></main>
+<div class="notes"><h3>決まっていないこと</h3><ul><li>サービス名（候補5つは仕様書の4章。第一候補は「うりどき」）</li><li>写真はまだ仮の絵。本実装では登録時の写真に差し替わる</li><li>売れるまでの日数は、ポケモン緑の分はまだ測っていないため「未計測」と出している</li></ul></div>
+</div></body></html>

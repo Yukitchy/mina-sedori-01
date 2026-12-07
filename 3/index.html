@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../shared/base.css"><script src="../shared/data.js"></script>
+<title>うりどき 案3 相場レンジ帯</title><style>
+:root{--ink:#14171C;--sub:#5E6670;--e:#2F5BD3;--m:#E0483A;--line:#E4E7EB}
+header{padding:18px 0 6px}header h1{font-size:20px;font-weight:900}header p{font-size:12px;color:var(--sub);margin-top:2px}
+.lg{display:flex;gap:14px;font-size:12px;font-weight:700;color:var(--sub);margin:8px 0 14px}.lg i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.r{display:block;padding:14px 0;border-top:1px solid var(--line)}.r[aria-current=true]{box-shadow:inset 3px 0 0 var(--ink);padding-left:10px}
+.r h3{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}.r h3 b{font:800 15px Archivo}
+.r p{font-size:12px;color:var(--sub)}
+.bar{position:relative;height:44px;margin-top:6px}.bar .ln{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}.bar .ln span{position:absolute;top:-1px;left:4px;font-size:12px;font-weight:700;white-space:nowrap}
+.bar .bd{position:absolute;height:8px;border-radius:4px;min-width:16px}.bar .bd i{position:absolute;top:-2px;width:12px;height:12px;border-radius:50%;margin-left:-6px;border:2px solid #fff;background:inherit}
+.big .bar{height:64px}.big .bar .bd{height:12px;border-radius:6px}.big .bar .bd i{width:16px;height:16px;top:-2px;margin-left:-8px}
+#detail{background:#F7F8FA;border-radius:16px;padding:18px}#detail h2{font-size:20px;font-weight:900}
+.ph{width:64px;height:64px;float:left;margin-right:12px;background:#fff;border-radius:10px;padding:6px}.hd{overflow:hidden;margin-bottom:14px}.hd p{font-size:12px;color:var(--sub)}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.k div{background:#fff;border-radius:12px;padding:12px}.k em{font-style:normal;font-size:12px;font-weight:700}.k b{display:block;font:800 26px Archivo}.k p{font-size:12px;color:var(--sub)}
+dl{display:grid;grid-template-columns:72px 1fr;font-size:13px;gap:6px 0}dt{color:var(--sub);font-weight:700}
+.btn{display:flex;gap:8px;margin-top:14px}.btn button{flex:1;border:1px solid var(--ink);background:#fff;border-radius:8px;padding:11px;font-size:13px;font-weight:700}
+.note{font-size:12px;margin-top:10px}
+</style></head><body><div class="wrap"><header><h1>うりどき</h1><p>帯＝相場の幅、丸＝中央値、黒い線＝仕入れ値。線より右に帯があるほど儲かる</p></header>
+<div class="lg"><span><i style="background:var(--e)"></i>eBay（円換算）</span><span><i style="background:var(--m)"></i>メルカリ</span></div>
+<p class="sample" style="margin:0 0 10px">1件目だけ実データ。2件目以降は画面確認用のサンプル値</p><div class="app"><section id="list"></section><section id="detail"></section></div></div>
+<script>
+function bar(it,c){const mx=Math.max(c.ebay.hi,c.merc.hi,it.cost)*1.08,p=v=>(v/mx*100).toFixed(1)+'%';
+ return `<div class="bar"><div class="ln" style="left:${p(it.cost)}"><span>仕入れ ${yen(it.cost)}</span></div>${['ebay','merc'].map((ch,i)=>{const x=c[ch];return `<div class="bd" style="background:var(--${ch[0]});left:${p(x.lo)};width:calc(${p(x.hi-x.lo)});top:${i?'calc(100% - 10px)':'calc(100% - 26px)'}"><i style="left:${((x.gross-x.lo)/(x.hi-x.lo)*100).toFixed(1)}%"></i></div>`}).join('')}</div>`}
+boot(()=>ITEMS.map(it=>{const c=calc(it),b=head(it,c);return `<a class="r" href="?id=${it.id}" data-id="${it.id}"><h3><span>${it.name}</span><b>${yen(b.profit)}</b></h3><p>${it.status}・${b.done?b.label:b.label+'で売った場合'}</p>${bar(it,c)}</a>`}).join(''),
+(it,c)=>`<div class="hd"><div class="ph">${art(it)}</div><h2>${it.name}</h2><p>${it.hw}　${it.code}　${it.status}　${it.real?'実データ':'サンプル値'}</p></div>
+<div class="big">${bar(it,c)}</div>
+<div class="k">${['ebay','merc'].map(ch=>{const x=c[ch];return `<div><em style="color:var(--${ch[0]})">${x.label}</em><b>${yen(x.profit)}</b><p>相場 ${ch=='ebay'?usd(it.ebay.med)+'（'+usd(it.ebay.lo)+'〜'+usd(it.ebay.hi)+'）':yen(it.merc.med)+'（'+yen(it.merc.lo)+'〜'+yen(it.merc.hi)+'）'}<br>手数料 ${yen(x.fee)}・送料 ${yen(x.ship)}<br>売れるまで ${x.days}</p></div>`}).join('')}</div>
+<dl><dt>状態</dt><dd>${it.cond}</dd><dt>付属品</dt><dd>${it.acc.join('・')}</dd><dt>仕入れ</dt><dd>${yen(it.cost)}　${it.shop}　${it.date}</dd><dt>価格ガイド</dt><dd>PriceCharting ${it.pc?usd(it.pc.usd):'未取得'}</dd></dl>
+${it.note?`<p class="note">${it.note}</p>`:''}
+<div class="btn"><button data-copy="${draftEN(it)}">eBay下書き</button><button data-copy="${draftJA(it)}">メルカリ下書き</button></div>`);
+</script></body></html>
