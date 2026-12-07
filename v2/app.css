@@ -1,0 +1,44 @@
+/* 第2弾 全案共通: 案5レシートの画面。下メニューの見せ方だけ各案の<style>で決める */
+:root{--ink:#17181A;--sub:#6A6D72;--ac:#0E7C66;--bg:#EDEBE6;--nav-h:72px}
+body{padding-bottom:calc(var(--nav-h) + 40px + env(safe-area-inset-bottom))}
+#top{background:var(--ink);color:#fff;padding:14px 0 14px;transition:background .25s}
+#top .wrap{display:flex;justify-content:space-between;align-items:end}
+#top .brand{display:block;font-size:12px;font-weight:700;opacity:.6;letter-spacing:.08em}
+#top h1{font-size:22px;font-weight:900;line-height:1.2}
+#top p{font-size:12px;opacity:.75;text-align:right}#top p b{display:block;font:800 22px Archivo;color:#7FE0C6;opacity:1}
+#scr{padding-top:14px}#scr.in{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#scr.in{animation:none}}
+.one{max-width:520px;margin:0 auto}
+.cap{font-size:13px;font-weight:700;margin-bottom:6px}.cap .n{font-weight:800}
+.sample{margin-bottom:10px}
+.flash{background:var(--ac);color:#fff;font-weight:700;font-size:13px;padding:10px 12px;border-radius:10px;margin-bottom:10px}
+.r{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:#fff;border-radius:12px;padding:10px;margin-bottom:8px}
+.r[aria-current=true]{outline:2px solid var(--ink)}
+.r .ph{height:52px;background:var(--bg);border-radius:8px;padding:4px}.r b{font-size:14px;display:block;line-height:1.35}.r p{font-size:12px;color:var(--sub)}
+.r .v{text-align:right;font:800 16px Archivo;color:var(--ac);white-space:nowrap}.r .v small{display:block;font:700 12px "Noto Sans JP";color:var(--sub)}.r .v.pend{color:var(--sub)}
+.rc{background:#fff;padding:22px 20px 28px;margin-bottom:14px;font-family:Archivo,"Noto Sans JP",sans-serif;-webkit-mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 0/14px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 0/14px 100% repeat-x}
+.rc h2{font:900 18px "Noto Sans JP";text-align:center}.rc .sub{text-align:center;font-size:12px;color:var(--sub);margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:3px 0}.ln b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hr{border-top:1px dashed #999;margin:10px 0}.hr.dbl{border-top:3px double var(--ink)}
+.sec{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--sub);margin-top:12px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:900;font-size:14px;padding:4px 0}.tot b{font:800 24px Archivo;white-space:nowrap}.tot.best b{color:var(--ac)}
+.note{font-size:12px;margin-top:8px}
+.btn{display:block;width:100%;margin-top:14px;border:0;background:var(--ink);color:#fff;padding:13px;font-weight:700;font-size:14px;border-radius:10px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.dr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.dr button{border:1px solid var(--ink);background:#fff;padding:11px;font-weight:700;font-size:12px;border-radius:8px}
+.srch{display:flex;gap:8px;margin-bottom:12px}.srch input{flex:1;min-width:0;border:1px solid #CFCCC5;background:#fff;border-radius:10px;padding:12px;font:inherit;font-size:16px}.srch button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:0 16px;font-weight:700}
+.f{display:block;margin-top:12px}.f span{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.f input{width:100%;border:0;border-bottom:1px dashed #999;background:none;padding:6px 0;font:inherit;font-size:16px;border-radius:0}.f input:focus{outline:0;border-bottom:2px solid var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shot{display:grid;place-items:center;gap:6px;border:1px dashed #999;border-radius:10px;padding:18px;margin-top:6px;cursor:pointer;color:var(--sub)}.shot input{display:none}.shot svg{width:28px;height:28px}.shot b{font-size:13px}
+.shot img{max-height:140px;width:auto;border-radius:6px}
+.err{color:#B3261E;font-size:13px;font-weight:700;min-height:1em;margin-top:8px}
+.seg{display:flex;gap:6px;margin-bottom:12px}.seg button{border:0;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;background:#fff}.seg button[aria-selected=true]{background:var(--ink);color:#fff}.seg span{font-family:Archivo;margin-left:6px;opacity:.7}
+.empty{color:var(--sub);font-size:13px;padding:20px 0;text-align:center}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;padding:6px 0}.tg input{width:20px;height:20px;accent-color:var(--ac)}
+/* 下メニューの骨格。見た目は各案 */
+#nav{position:fixed;z-index:10;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);display:flex;align-items:stretch;padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;font-size:12px;font-weight:700;min-width:0}
+#nav i{display:block;width:24px;height:24px}
+#nav .bd{display:none}
+#strip{display:none}
