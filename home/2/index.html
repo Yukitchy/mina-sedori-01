@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>案2 グラフ｜ウリドキ トップ画面</title><meta name="theme-color" content="#0A4F42">
+<link rel="icon" type="image/png" href="../../app/img/logo/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<base href="../../app/"><link rel="stylesheet" href="app.css?v=20261207p"><link rel="stylesheet" href="../home/common.css">
+<style>
+.cd{background:#fff;border-radius:12px;padding:16px 16px 14px;margin-bottom:10px}
+.cd>button{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.cd h2{font-size:14px;font-weight:900}
+.big{font:800 40px/1.1 Archivo;color:var(--ac)}.big+p{font-size:12px;color:var(--sub);margin:2px 0 14px}
+.bar{display:flex;height:28px;border-radius:6px;overflow:hidden;gap:2px}.bar i{display:block}
+.lg{display:grid;grid-template-columns:12px 1fr auto;gap:4px 8px;align-items:center;font-size:13px;margin-top:12px}.lg i{width:10px;height:10px;border-radius:2px}.lg b{font:700 13px Archivo;text-align:right}
+.lg .t{font-weight:900}.lg .t+b{color:var(--ac);font-size:15px}
+.hb{display:grid;grid-template-columns:64px 1fr;gap:8px 10px;align-items:center;font-size:13px;font-weight:700}
+.hb div{height:22px;background:#EDEBE6;border-radius:4px;position:relative}.hb div i{display:block;height:100%;border-radius:4px}
+.hb div b{position:absolute;right:6px;top:0;line-height:22px;font:800 13px Archivo}
+.mo{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:110px;border-bottom:1px solid var(--ink);position:relative}
+.mo div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.mo i{display:block;background:var(--tc2);border-radius:3px 3px 0 0;min-height:2px}
+.ml{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font:700 12px Archivo;color:var(--sub);text-align:center;margin-top:4px}
+.mo p{position:absolute;inset:0 0 auto;top:36%;text-align:center;font-size:12px;color:var(--sub)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st button{background:#fff;border-radius:12px;padding:12px;text-align:center}.st b{display:block;font:800 22px Archivo}.st span{font-size:12px;color:var(--sub);font-weight:700}
+</style></head><body><script src="../home/fixurl.js"></script><script src="app.js?v=20261207p"></script>
+<script src="../home/home.js"></script><script>const {yen,md,TC}=U;const ph=x=>x.ph?`<img src="${x.ph}" alt="">`:`<i style="background:${x.col}"></i>`;
+const EV={add:TC.stock,mkt:TC.research,sold:TC.sell};
+const MON=t=>{const r=[];let y=+t.slice(0,4),m=+t.slice(5,7);for(let i=0;i<6;i++){r.unshift([y,m]);if(--m<1){m=12;y--}}return r};
+window.HOME=a=>{const G=a.gross||1,seg=[['仕入れ',a.costM,'#9B978F'],['手数料',a.fee,'#C9C4BB'],['送料',a.ship,'#DDD8CF'],['利益',a.exp,'var(--ac)']];
+const mx=Math.max(a.ch.ebay,a.ch.merc,1),ms=MON(a.today),mv=ms.map(([y,m])=>a.mon[`${y}-${String(m).padStart(2,'0')}`]||0),mm=Math.max(...mv,1);
+return `<div class="st"><button data-go="stock"><b>${a.stock.length}</b><span>在庫</span></button><button data-go="sell"><b>${a.listed.length}</b><span>出品中</span></button><button data-go="sell"><b>${a.sold.length}</b><span>販売済</span></button></div>
+<h3>見込み利益の内訳<button class="to" data-go="stock" style="--c:${TC.stock};width:auto">在庫</button></h3>
+<div class="cd"><div class="big">${yen(a.exp)}</div><p>見込み売上 ${yen(a.gross)} のうち、手元に残る分</p>
+<div class="bar" role="img" aria-label="見込み売上の内訳">${seg.map(s=>`<i style="flex:${Math.max(s[1],0)/G};background:${s[2]}"></i>`).join('')}</div>
+<div class="lg">${seg.map(s=>`<i style="background:${s[2]}"></i><span${s[0]=='利益'?' class="t"':''}>${s[0]}</span><b>${yen(s[0]=='利益'?s[1]:-s[1])}</b>`).join('')}</div></div>
+<h3>売り先で比べる<button class="to" data-go="research" style="--c:${TC.research};width:auto">調査</button></h3>
+<div class="cd"><div class="hb">${[['eBay',a.ch.ebay],['メルカリ',a.ch.merc]].map(([l,v])=>`<span>${l}</span><div><i style="width:${Math.max(v,0)/mx*100}%;background:${v===Math.max(a.ch.ebay,a.ch.merc)?'var(--ac)':'#9B978F'}"></i><b>${yen(v)}</b></div>`).join('')}</div>
+<p class="sample" style="margin:10px 0 0">1ドル＝¥${a.cfg.rate}・手数料 eBay ${a.cfg.fee.ebay}%／メルカリ ${a.cfg.fee.merc}%　<button data-go="set" style="width:auto;font-weight:700;color:${TC.set}">設定 →</button></p></div>
+<h3>月ごとの実利益<button class="to" data-go="sell" style="--c:${TC.sell};width:auto">販売</button></h3>
+<div class="cd" style="--tc2:${TC.sell}"><div class="mo">${mv.map(v=>`<div><i style="height:${Math.max(v,0)/mm*100}%"></i></div>`).join('')}${a.sold.length?'':'<p>まだ売れていません</p>'}</div>
+<div class="ml">${ms.map(([y,m])=>`<span>${m}月</span>`).join('')}</div>
+<div class="lg"><i style="background:${TC.sell}"></i><span>売上 ${a.sold.length}件</span><b>${yen(a.sales)}</b><i></i><span class="t">実利益</span><b style="color:${TC.sell}">${yen(a.real)}</b></div></div>`}</script></body></html>

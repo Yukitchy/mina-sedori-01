@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>案4 写真タイル｜ウリドキ トップ画面</title><meta name="theme-color" content="#0A4F42">
+<link rel="icon" type="image/png" href="../../app/img/logo/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<base href="../../app/"><link rel="stylesheet" href="app.css?v=20261207p"><link rel="stylesheet" href="../home/common.css">
+<style>
+.tt{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.tt b{font:800 26px Archivo;color:var(--ac)}.tt p{font-size:12px;color:var(--sub);text-align:right}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gr button{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#fff}
+.gr img,.gr i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gr .bd{position:absolute;left:8px;top:8px;background:var(--ac);color:#fff;font:800 14px Archivo;padding:3px 8px;border-radius:6px}
+.gr .bd small{font:700 12px "Noto Sans JP";margin-left:4px}
+.gr .nm{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}.gr .nm b{font-size:13px;display:block;line-height:1.35}.gr .nm span{font-size:12px;opacity:.85}
+.gr .ad{border:2px dashed #BDB8AF;background:transparent;display:grid;place-content:center;justify-items:center;gap:6px;color:var(--sub);font-weight:700;font-size:13px}.gr .ad svg{width:32px;height:32px}
+.gr .sl .bd{background:#C2531B}
+.ro{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ro button{background:#fff;border-radius:12px;padding:12px 14px;border-left:4px solid var(--c)}.ro b{display:block;font:800 18px Archivo}.ro span{font-size:12px;color:var(--sub);font-weight:700}
+.rec{font-size:12px;color:var(--sub);margin-top:14px;text-align:center}.rec button{display:inline;width:auto;color:var(--ink);font-weight:700}
+</style></head><body><script src="../home/fixurl.js"></script><script src="app.js?v=20261207p"></script>
+<script src="../home/home.js"></script><script>const {yen,md,TC}=U;const ph=x=>x.ph?`<img src="${x.ph}" alt="">`:`<i style="background:${x.col}"></i>`;
+const EV={add:TC.stock,mkt:TC.research,sold:TC.sell};
+const tile=(x,sold)=>`<button data-go="${sold?'sell':x.status==='出品中'?'sell':'stock'}" class="${sold?'sl':''}">${ph(x)}${x.p||sold?`<span class="bd">${yen(sold?x.real:x.p.best.profit)}<small>${sold?'確定':x.p.best.label}</small></span>`:''}<span class="nm"><b>${x.name}</b><span>${x.shop}・${yen(x.cost)}</span></span></button>`;
+window.HOME=a=>`<div class="tt"><div><span class="lbl">見込み利益</span><br><b>${yen(a.exp)}</b></div><p>在庫 ${a.stock.length}点・仕入れ ${yen(a.cost)}<br>出品中 ${a.listed.length}件</p></div>
+<div class="gr">${[...a.stock,...a.listed].map(x=>tile(x)).join('')}<button class="ad" data-go="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>仕入れを追加</button></div>
+<h3>売れたもの</h3>${a.sold.length?`<div class="gr">${a.sold.map(x=>tile(x,1)).join('')}</div>`:''}
+<div class="ro"><button data-go="sell" style="--c:${TC.sell}"><b>${a.sold.length}件・${yen(a.sales)}</b><span>販売済・売上</span></button><button data-go="sell" style="--c:${TC.sell}"><b>${yen(a.real)}</b><span>実利益</span></button></div>
+<p class="rec">${a.ev[0]?`最近の動き ${md(a.ev[0].d)} ${a.ev[0].t}（${a.ev[0].n}）<br>`:''}<button data-go="research">相場調査 →</button>　<button data-go="set">設定 →</button></p>`;</script></body></html>

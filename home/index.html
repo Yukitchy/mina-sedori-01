@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ウリドキ トップ画面5案 | 見比べボード</title>
+<meta property="og:title" content="ウリドキ トップ画面5案"><meta property="og:description" content="アプリを開いた時とロゴを押した時に出る「全体」の画面を5通り。在庫1号の実データで、各案のスマホ枠はそのまま触れる。"><meta property="og:type" content="website"><meta property="og:url" content="https://yukitchy.github.io/mina-sedori-01/home/"><meta property="og:image" content="https://yukitchy.github.io/mina-sedori-01/home/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../app/img/logo/favicon-32.png"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#F3F1EC;color:#151413;font:15px/1.7 "Noto Sans JP",sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:end;padding:30px 0 22px;border-bottom:4px solid #151413}
+header img{width:150px;display:block}.tag{display:inline-block;background:#151413;color:#fff;font:700 12px/1 "Noto Sans JP";padding:6px 9px;letter-spacing:.06em}
+h1{font:900 clamp(26px,4.4vw,40px)/1.2 "Noto Sans JP";margin:10px 0 12px}
+.say{background:#fff;border:2px solid #151413;padding:14px 18px;max-width:860px;position:relative;margin:0}
+.say::before{content:"";position:absolute;left:-12px;bottom:22px;border:10px solid transparent;border-right-color:#151413;border-left:0}
+.brief{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #151413}.brief div{padding:14px 16px 14px 0}.brief b{display:block;font:700 12px "Noto Sans JP";color:#77716A;letter-spacing:.08em}
+article{display:grid;grid-template-columns:1fr 410px;gap:36px;padding:40px 0;border-bottom:1px solid #151413}
+.h{display:flex;gap:14px;align-items:flex-end;margin-bottom:12px}.h b{font:900 72px/.8 Archivo;font-stretch:62%;color:#0E7C66}
+h2{font:900 22px/1.3 "Noto Sans JP";margin:0}.tx>p{margin:0 0 14px;font-size:14px}
+dl{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;margin:0 0 14px;font-size:14px;border-top:2px solid #151413;padding-top:12px}dt{font-weight:700;color:#0E7C66}dd{margin:0}
+.op{display:block;text-align:center;background:#151413;color:#fff;text-decoration:none;font-weight:700;padding:14px}.op:hover{background:#0E7C66}
+.ph{justify-self:center}.ph iframe{width:390px;height:780px;border:10px solid #151413;border-radius:36px;display:block;background:#EDEBE6}.ph p{font-size:13px;text-align:center;margin:8px 0 0;color:#6E695F}
+.notes{padding:24px 0 60px;font-size:14px}.notes h3{font:900 16px "Noto Sans JP";margin:0 0 8px}.notes ul{margin:0;padding-left:1.2em}
+@media(max-width:960px){h1{font-size:20px}article{grid-template-columns:1fr}header{display:block}header img{width:84px;float:left;margin:0 14px 6px 0}.say{clear:both;margin-top:14px}.say::before{display:none}.brief{grid-template-columns:1fr}.ph iframe{width:min(390px,calc(100vw - 40px));height:min(780px,80vh)}}</style></head><body><div class="w">
+<header><img src="../mina.webp" alt="赤瀬ミナ"><div><span class="tag">デザインコンサル 赤瀬ミナ</span><h1>ウリドキ トップ画面5案</h1>
+<p class="say">アプリを開いた時と、ヘッダー左上のロゴを押した時に出る「全体」の画面です。ヘッダーと下メニューは本番のまま、トップの中身だけ5通りに組みました。数字はすべて在庫1号（ポケモン緑）の実データから集計しています。下メニューで各タブへ移ったあと、ロゴを押すとトップへ戻ります。</p></div></header>
+<div class="brief"><div><b>共通</b>本番のapp.jsをそのまま読み込み、トップだけ上から重ねている。ヘッダーはトップ専用の深緑</div><div><b>出す数字</b>在庫の点数と仕入れ総額・見込み利益・出品中・販売済の件数と売上・実利益・最近の動き</div><div><b>本番</b><a href="../app/">今の本番を開く</a>（起動すると在庫タブ）</div></div>
+<main>
+<article><div class="tx"><div class="h"><b>1</b><h2>数字カード</h2></div><p>いちばん上に見込み利益の大きな緑カード、その下に在庫・出品中・販売済・実利益の4枚を2列で並べる。カードの上の色帯が行き先のタブの色。</p>
+<dl><dt>導線</dt><dd>カードを押すとそのタブへ。下に最近の動き5件と、調査・設定への入口</dd><dt>強さ</dt><dd>全部の数字が一度に見える。項目が増えてもカードを足すだけ</dd><dt>弱さ</dt><dd>数字が多く、何から手を付けるかは自分で読む</dd></dl><a class="op" href="1/" target="_blank" rel="noopener">案1をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="1/" title="案1 数字カード（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ カードや下メニューを押して、ロゴで戻れます</p></div></article>
+<article><div class="tx"><div class="h"><b>2</b><h2>グラフ</h2></div><p>見込み売上¥18,000が仕入れ・手数料・送料・利益にどう分かれるかを1本の帯で見せる。その下に売り先の比べ（eBay ¥3,260／メルカリ ¥2,180）と、月ごとの実利益の棒グラフ。</p>
+<dl><dt>導線</dt><dd>各グラフの見出し右に行き先（在庫・調査・販売）。為替の行から設定へ</dd><dt>強さ</dt><dd>利益がどこで削られているかが一目で分かる</dd><dt>弱さ</dt><dd>まだ売れていない今は月ごとのグラフが空になる</dd></dl><a class="op" href="2/" target="_blank" rel="noopener">案2をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="2/" title="案2 グラフ（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ 見出し右の行き先を押して、ロゴで戻れます</p></div></article>
+<article><div class="tx"><div class="h"><b>3</b><h2>やることリスト</h2></div><p>合計は上の細い帯に3つだけ。主役は「次にやること」。データから自動で出す（相場が無い→調べる、在庫→出品する、出品中→売れたら記録、相場は7日で見直し）。下に最近の動きを時間の線で。</p>
+<dl><dt>導線</dt><dd>やることを押すと、それを片付けるタブへ直行</dd><dt>強さ</dt><dd>開いた瞬間に次の1手が決まる。仕入れが増えるほど効く</dd><dt>弱さ</dt><dd>合計の数字は小さめ</dd></dl><a class="op" href="3/" target="_blank" rel="noopener">案3をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="3/" title="案3 やることリスト（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ やることを押して、ロゴで戻れます</p></div></article>
+<article><div class="tx"><div class="h"><b>4</b><h2>写真タイル</h2></div><p>在庫と出品中を実物の写真で2列に並べ、左上に見込み利益の札を貼る。最後のマスは「仕入れを追加」。売れたものは下の段へ移る。</p>
+<dl><dt>導線</dt><dd>写真を押すと在庫、追加のマスで追加へ。販売・調査・設定は下に</dd><dt>強さ</dt><dd>棚を眺める感覚。どの品で稼げるかが顔で分かる</dd><dt>弱さ</dt><dd>在庫が30点を超えると合計が見えにくくなる</dd></dl><a class="op" href="4/" target="_blank" rel="noopener">案4をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="4/" title="案4 写真タイル（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ 写真や追加のマスを押して、ロゴで戻れます</p></div></article>
+<article><div class="tx"><div class="h"><b>5</b><h2>合計だけ</h2></div><p>見込み利益¥3,260を76pxで真ん中に1つだけ。その下はレシートの合計欄のように4行（在庫・販売済・実利益・相場調査）を引くだけ。</p>
+<dl><dt>導線</dt><dd>各行の右の矢印でそのタブへ。最下段に設定</dd><dt>強さ</dt><dd>いちばん静か。開くたびに同じ場所で同じ数字を確かめられる</dd><dt>弱さ</dt><dd>品ごとの様子はタブを開くまで見えない</dd></dl><a class="op" href="5/" target="_blank" rel="noopener">案5をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="5/" title="案5 合計だけ（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ 行を押して、ロゴで戻れます</p></div></article>
+</main>
+<div class="notes"><h3>決まっていないこと</h3><ul><li>ここで追加・削除した商品は本番の在庫には入らない（別の保存先に逃がしている）</li><li>選んだ番号を本番に入れる時に、起動＝トップ、ロゴを押す＝トップ、を一緒に入れる</li><li>トップに下メニューの印を付けるか（今はロゴが現在地の代わり）は、番号が決まってから詰める</li></ul></div></div></body></html>

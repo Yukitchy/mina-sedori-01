@@ -1,0 +1,30 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>案1 数字カード｜ウリドキ トップ画面</title><meta name="theme-color" content="#0A4F42">
+<link rel="icon" type="image/png" href="../../app/img/logo/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<base href="../../app/"><link rel="stylesheet" href="app.css?v=20261207p"><link rel="stylesheet" href="../home/common.css">
+<style>
+.k1{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k1 button{background:#fff;border-radius:12px;padding:14px 14px 12px;border-top:4px solid var(--c);display:grid;gap:2px;align-content:start}
+.k1 button b{font:800 30px/1.15 Archivo;font-variant-numeric:tabular-nums}.k1 button b small{font:700 14px "Noto Sans JP";margin-left:2px}
+.k1 button p{font-size:12px;color:var(--sub)}.k1 .to{margin-top:8px}
+.k1 .hero{grid-column:1/-1;background:var(--ac);color:#fff;border-top:0;padding:18px 16px 16px}
+.k1 .hero .lbl,.k1 .hero p,.k1 .hero .to{color:#fff}.k1 .hero b{font-size:48px}.k1 .hero p{opacity:.85}
+.ev{background:#fff;border-radius:12px;padding:4px 14px}
+.ev button{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #ECE9E3}.ev button:last-child{border:0}
+.ev .d{font:700 13px Archivo;color:var(--sub)}.ev b{font-size:13px;display:block}.ev p{font-size:12px;color:var(--sub)}.ev .v{font:800 14px Archivo;white-space:nowrap}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.sc button{background:#fff;border-radius:12px;padding:12px 14px;border-left:4px solid var(--c)}.sc b{display:block;font-size:14px}.sc p{font-size:12px;color:var(--sub)}
+</style></head><body><script src="../home/fixurl.js"></script><script src="app.js?v=20261207p"></script>
+<script src="../home/home.js"></script><script>const {yen,md,TC}=U;const ph=x=>x.ph?`<img src="${x.ph}" alt="">`:`<i style="background:${x.col}"></i>`;
+const EV={add:TC.stock,mkt:TC.research,sold:TC.sell};
+window.HOME=a=>`
+<p class="lbl" style="margin-bottom:8px">${md(a.today)} 時点の全体</p>
+<div class="k1">
+<button class="hero" data-go="stock"><span class="lbl">見込み利益</span><b>${yen(a.exp)}</b><p>在庫と出品中が相場どおりに売れたら</p><span class="to">在庫で内訳を見る</span></button>
+<button data-go="stock" style="--c:${TC.stock}"><span class="lbl">在庫</span><b>${a.stock.length}<small>点</small></b><p>仕入れ ${yen(a.cost)}</p><span class="to">在庫</span></button>
+<button data-go="sell" style="--c:${TC.sell}"><span class="lbl">出品中</span><b>${a.listed.length}<small>件</small></b><p>仕入れ ${yen(a.listedCost)}</p><span class="to">販売</span></button>
+<button data-go="sell" style="--c:${TC.sell}"><span class="lbl">販売済</span><b>${a.sold.length}<small>件</small></b><p>売上 ${yen(a.sales)}</p><span class="to">販売</span></button>
+<button data-go="sell" style="--c:${TC.sell}"><span class="lbl">実利益</span><b>${yen(a.real)}</b><p>売れて確定した分</p><span class="to">販売</span></button>
+</div>
+<h3>最近の動き</h3><div class="ev">${a.ev.slice(0,5).map(e=>`<button data-go="${e.go}"><span class="d">${md(e.d)}</span><span><b>${e.t}</b><p>${e.n}</p></span><span class="v" style="color:${EV[e.k]}">${e.v}</span></button>`).join('')}</div>
+<div class="sc"><button data-go="research" style="--c:${TC.research}"><b>相場を調べる</b><p>${a.todo.filter(t=>t.go==='research').length}件</p></button><button data-go="set" style="--c:${TC.set}"><b>設定</b><p>1ドル＝¥${a.cfg.rate}</p></button></div>`;</script></body></html>

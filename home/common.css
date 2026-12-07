@@ -1,0 +1,10 @@
+/* トップ画面の共通。ヘッダーはブランドの深緑、右上の見込み利益はトップ本文と重なるので隠す */
+body[data-tab=home]{--tc:#0A4F42}
+body[data-tab=home] #top p{display:none}
+#top .brand{cursor:pointer}
+.home{max-width:520px;margin:0 auto}
+.home button{border:0;background:none;text-align:left;padding:0;width:100%}
+.home .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sub)}
+.home .to{font-size:12px;font-weight:700;color:var(--c,var(--ink));white-space:nowrap}
+.home .to::after{content:" →"}
+.home h3{font-size:13px;font-weight:900;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline}

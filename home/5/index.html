@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>案5 合計だけ｜ウリドキ トップ画面</title><meta name="theme-color" content="#0A4F42">
+<link rel="icon" type="image/png" href="../../app/img/logo/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<base href="../../app/"><link rel="stylesheet" href="app.css?v=20261207p"><link rel="stylesheet" href="../home/common.css">
+<style>
+.one5{text-align:center;padding:28px 0 26px}
+.one5 .lbl{letter-spacing:.2em}
+.one5 b{display:block;font:800 76px/1 Archivo;letter-spacing:-.02em;color:var(--ac);margin:12px 0 10px;font-variant-numeric:tabular-nums}
+.one5 p{font-size:13px;color:var(--sub)}
+.lst{border-top:2px solid var(--ink)}
+.lst button{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;padding:16px 2px;border-bottom:1px solid #D7D3CB}
+.lst span{font-size:14px;font-weight:700}.lst span small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+.lst b{font:800 20px Archivo;font-variant-numeric:tabular-nums}.lst em{font-style:normal;color:var(--c);font-weight:700}
+.ls{font-size:12px;color:var(--sub);text-align:center;margin-top:18px;line-height:1.8}
+</style></head><body><script src="../home/fixurl.js"></script><script src="app.js?v=20261207p"></script>
+<script src="../home/home.js"></script><script>const {yen,md,TC}=U;const ph=x=>x.ph?`<img src="${x.ph}" alt="">`:`<i style="background:${x.col}"></i>`;
+const EV={add:TC.stock,mkt:TC.research,sold:TC.sell};
+window.HOME=a=>`<div class="one5"><span class="lbl">見込み利益</span><b>${yen(a.exp)}</b><p>在庫と出品中が相場どおりに売れたら</p></div>
+<div class="lst">
+<button data-go="stock" style="--c:${TC.stock}"><span>在庫 ${a.stock.length}点<small>仕入れの合計</small></span><b>${yen(a.cost)}</b><em>→</em></button>
+<button data-go="sell" style="--c:${TC.sell}"><span>販売済 ${a.sold.length}件<small>売上の合計</small></span><b>${yen(a.sales)}</b><em>→</em></button>
+<button data-go="sell" style="--c:${TC.sell}"><span>実利益<small>売れて確定した分</small></span><b>${yen(a.real)}</b><em>→</em></button>
+<button data-go="research" style="--c:${TC.research}"><span>相場を調べる<small>${a.todo.filter(t=>t.go==='research').map(t=>t.v)[0]||''}</small></span><b></b><em>→</em></button>
+</div>
+<p class="ls">${a.ev.slice(0,2).map(e=>`${md(e.d)}　${e.n}　${e.t}`).join('<br>')}<br><button data-go="set" style="width:auto;color:${TC.set};font-weight:700">設定 →</button></p>`;</script></body></html>
